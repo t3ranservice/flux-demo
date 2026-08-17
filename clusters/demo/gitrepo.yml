@@ -5,7 +5,7 @@ metadata:
   name: flux-demo-app
   namespace: demo
 spec:
-  interval: 5m0s
+  interval: 1m0s
   url: https://github.com/t3ranservice/flux-demo-app
   ref:
     branch: main
