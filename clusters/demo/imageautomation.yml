@@ -36,7 +36,6 @@ spec:
     checkout:
       ref:
         branch: main
-      path: ./helm
     commit:
       author:
         email: fluxcdbot@noreply.com
