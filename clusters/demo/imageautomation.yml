@@ -1,0 +1,48 @@
+apiVersion: image.toolkit.fluxcd.io/v1beta2
+kind: ImageRepository
+metadata:
+  name: flux-demo-app
+  namespace: demo
+spec:
+  image: ghcr.io/t3ranservice/flux-demo-app
+  interval: 1m0s
+  secretRef:
+    name: github-auth
+---
+apiVersion: image.toolkit.fluxcd.io/v1beta2
+kind: ImagePolicy
+metadata:
+  name: flux-demo-app
+  namespace: demo
+spec:
+  imageRepositoryRef:
+    name: flux-demo-app
+  policy:
+    semver:
+      range: ">=0.0.0"
+---
+apiVersion: image.toolkit.fluxcd.io/v1beta2
+kind: ImageUpdateAutomation
+metadata:
+  name: flux-demo-app
+  namespace: demo
+spec:
+  interval: 1m0s
+  sourceRef:
+    kind: GitRepository
+    name: flux-demo
+    namespace: flux-system
+  git:
+    checkout:
+      ref:
+        branch: main
+      path: ./helm
+    commit:
+      author:
+        email: fluxcdbot@noreply.com
+        name: fluxcdbot
+    push:
+      branch: main
+  update: 
+    path: ./clusters/demo
+   

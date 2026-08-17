@@ -1,0 +1,29 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: flux-demo
+  namespace: flux-system
+spec:
+  interval: 5m0s
+  url: https://github.com/t3ranservice/flux-demo
+  ref:
+    branch: main
+  secretRef:
+    name: github-auth
+
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: flux-demo
+  namespace: flux-system
+spec:
+  interval: 10m
+  targetNamespace: flux-system
+  sourceRef:
+    kind: GitRepository
+    name: flux-demo
+  path: "./clusters/demo"
+  prune: true
+  timeout: 1m
