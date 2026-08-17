@@ -6,7 +6,7 @@ metadata:
   namespace: demo
 spec:
   interval: 1m0s
-  url: https://github.com/t3ranservice/flux-demo-app
+  url: ssh://git@github.com/t3ranservice/flux-demo-app
   ref:
     branch: main
   secretRef:
